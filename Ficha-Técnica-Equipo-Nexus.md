@@ -130,7 +130,7 @@ Ser un equipo de desarrollo reconocido por su creatividad, capacidad técnica y 
 
 <div style="line-height: 1.8;">
 
-<h3>Integrante 1</h3>
+<h3>Integrante </h3>
 
 <p><strong>Rol:</strong> Developer, Coordinador de Desarrollo/Soporte</p>
 <p><strong>Nombre completo:</strong> Rayner Rodríguez Suárez</p>
@@ -147,7 +147,7 @@ Perfeccionismo, dificultad ante tareas muy complejas y dependencia de una planif
 
 <hr>
 
-<h3>Integrante 2</h3>
+<h3>Integrante</h3>
 
 <p><strong>Rol:</strong> Developer, Scrum Master</p>
 <p><strong>Nombre completo:</strong> Jean Carlo Retana Valverde</p>
@@ -164,7 +164,7 @@ Dificultad para comunicar de forma efectiva soluciones fuera de lo común.</p>
 
 <hr>
 
-<h3>Integrante 3</h3>
+<h3>Integrante</h3>
 
 <p><strong>Rol:</strong> Developer, Product Owner</p>
 <p><strong>Nombre completo:</strong> Melany Valverde Mora</p>
@@ -183,7 +183,7 @@ Ansiedad anticipatoria.</p>
 
 <hr>
 
-<h3>Integrante 4</h3>
+<h3>Integrante</h3>
 
 <p><strong>Rol:</strong> Developer, Coordinador de Calidad</p>
 <p><strong>Nombre completo:</strong> José Dario Chaves López</p>
