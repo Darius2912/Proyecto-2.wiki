@@ -242,3 +242,235 @@ Necesidades:
 - Infraestructura de servidor
 - Base de datos relacional
 - Almacenamiento de archivos
+
+
+# 11. Requerimientos
+
+## 11.1 Requerimientos Funcionales
+
+### Módulo Principal
+
+El **Módulo Principal** gestiona el ciclo completo de una propiedad dentro del sistema, desde su registro hasta la generación del plan de pago o su eventual rechazo.
+
+#### RF-MP-01 Registro de Propiedades
+El sistema debe permitir registrar una o múltiples propiedades dentro de la plataforma.
+
+#### RF-MP-02 Validación de Duplicidad
+El sistema debe impedir el registro de propiedades duplicadas.
+
+#### RF-MP-03 Tamaño de la Propiedad
+El sistema debe permitir ingresar el tamaño de la propiedad en hectáreas, aceptando valores decimales mayores a cero y rechazando valores iguales o menores a cero.
+
+#### RF-MP-04 Datos Obligatorios de la Propiedad
+El sistema debe exigir el ingreso obligatorio de los siguientes datos:
+
+- Tipo de superficie (configurable)
+- Tipo de vegetación (configurable)
+- Uso de suelo (configurable y selección múltiple)
+- Existencia de ríos o quebradas (sí/no)
+- Existencia de nacientes (sí/no) y cantidad si aplica
+
+#### RF-MP-05 Ubicación Geográfica
+El sistema debe permitir seleccionar la ubicación exacta de la propiedad mediante un mapa interactivo integrado en la plataforma.
+
+#### RF-MP-06 Identificación Automática de División Territorial
+El sistema debe identificar automáticamente provincia, cantón y distrito a partir del punto geográfico seleccionado.
+
+#### RF-MP-07 Información Geográfica Complementaria
+El sistema debe mostrar información geográfica asociada a la ubicación seleccionada, incluyendo elevación, altitud y datos climáticos disponibles.
+
+#### RF-MP-08 Documentación Adjunta
+El sistema debe permitir adjuntar documentación digital relacionada con la propiedad, incluyendo fotografías, planos u otros documentos relevantes.
+
+#### RF-MP-09 Estado Inicial
+El sistema debe asignar automáticamente el estado **“Registrada”** al completar el proceso de registro.
+
+#### RF-MP-10 Flujo de Estados
+Las propiedades deben poder transitar entre los siguientes estados:
+
+- Registrada
+- Pendiente de visita
+- En proceso
+- Aprobada
+- Rechazada
+
+El flujo debe respetar un orden lógico y quedar registrado en el historial.
+
+#### RF-MP-11 Orden por Fecha
+El sistema debe organizar las propiedades en cola según la fecha de registro.
+
+#### RF-MP-12 Toma Manual de Casos
+El sistema debe permitir seleccionar manualmente una propiedad pendiente para iniciar su evaluación.
+
+#### RF-MP-13 Modificación Durante Evaluación
+El sistema debe permitir la actualización o corrección de información técnica registrada en la propiedad durante el proceso de evaluación.
+
+#### RF-MP-14 Registro de Evidencia
+El sistema debe permitir adjuntar fotografías y registrar observaciones técnicas durante el proceso de evaluación.
+
+#### RF-MP-15 Registro en Bitácora
+El sistema debe registrar todas las modificaciones realizadas a la propiedad incluyendo:
+
+- Usuario responsable
+- Fecha y hora
+- Valor anterior
+- Valor nuevo
+- Tipo de acción
+
+#### RF-MP-16 Determinación de Elegibilidad
+El sistema debe permitir determinar si la propiedad califica o no para el pago por servicios ambientales.
+
+#### RF-MP-17 Notificación de Rechazo
+En caso de rechazo, el sistema debe enviar una notificación por correo electrónico con el resumen correspondiente.
+
+#### RF-MP-18 Apelación
+El sistema debe permitir registrar una apelación o actualización de información cuando una propiedad haya sido rechazada.
+
+#### RF-MP-19 Generación Automática del Plan de Pago
+Cuando una propiedad sea aprobada, el sistema debe generar automáticamente un plan de pago anual en formato tipo factura.
+
+#### RF-MP-20 Cálculo del Pago
+El sistema debe calcular el monto del pago utilizando:
+
+- Precio base por hectárea
+- Porcentaje aplicado según tipo de bosque
+- Tope máximo parametrizable
+
+#### RF-MP-21 Visualización del Desglose
+El sistema debe mostrar el detalle completo del cálculo realizado antes de confirmar el plan de pago.
+
+#### RF-MP-22 Registro de Pago en Auditoría
+El sistema debe registrar el plan de pago generado dentro del módulo de auditoría para efectos de trazabilidad.
+
+---
+
+# 12. Módulo de Seguridad
+
+## 12.1 Gestión de Registro y Autenticación
+
+- **RF-SEG-01:** Registro de usuarios mediante correo electrónico y contraseña.
+- **RF-SEG-02:** Validación de duplicidad de correo electrónico y número de cédula.
+- **RF-SEG-03:** Validación de identidad mediante código OTP con vigencia máxima de un minuto.
+- **RF-SEG-04:** Recuperación de contraseña mediante envío de OTP.
+- **RF-SEG-05:** Inicio de sesión solo cuando credenciales sean correctas y el usuario esté activo.
+
+---
+
+## 12.2 Gestión de Usuarios
+
+- **RF-SEG-06:** Edición de datos del usuario excepto correo y número de cédula.
+- **RF-SEG-07:** El administrador puede inactivar usuarios.
+- **RF-SEG-08:** Usuarios inactivos no pueden acceder al sistema.
+- **RF-SEG-09:** Registro en bitácora de cualquier modificación.
+
+---
+
+## 12.3 Gestión de Roles y Permisos
+
+- **RF-SEG-10:** El administrador puede asignar o modificar roles.
+- **RF-SEG-11:** Usuarios con propiedades activas no pueden ser administradores ni ingenieros forestales.
+- **RF-SEG-12:** Restricción de acceso según rol (Dueño de finca, Ingeniero forestal, Administrador).
+- **RF-SEG-13:** Registro en auditoría de cambios de rol.
+
+---
+
+## 12.4 Control y Auditoría
+
+- **RF-SEG-14:** Registro de usuario responsable, fecha y hora en cada acción.
+- **RF-SEG-15:** Registro de valor anterior y nuevo en modificaciones críticas.
+- **RF-SEG-16:** Consulta de auditoría administrativa y técnica por parte del administrador.
+
+---
+
+# 13. Módulo de Reportes
+
+## 13.1 Generación de Reportes
+
+- **RF-REP-01:** Reportes interactivos sobre propiedades registradas.
+- **RF-REP-02:** Reportes sobre pagos aprobados y montos calculados.
+- **RF-REP-03:** Reportes del estado de solicitudes.
+
+---
+
+## 13.2 Filtros de Reporte
+
+- **RF-REP-04:** Filtros por período (fecha, semana o mes).
+- **RF-REP-05:** Filtros por solicitante.
+- **RF-REP-06:** Filtros por provincia, cantón y distrito.
+- **RF-REP-07:** No se permitirán reportes sin al menos un filtro aplicado.
+
+---
+
+## 13.3 Visualización y Accesibilidad
+
+- **RF-REP-08:** Reportes interactivos dentro de la plataforma.
+- **RF-REP-09:** Visualización clara de datos numéricos.
+- **RF-REP-10:** Cumplimiento de criterios de accesibilidad.
+
+---
+
+# 14. Requerimientos No Funcionales
+
+## Seguridad
+
+- Autenticación mediante correo y contraseña.
+- Validación OTP con vigencia de 1 minuto.
+- Control de acceso basado en roles.
+- Prevención de duplicidad de correo y cédula.
+- Registro en bitácora de acciones críticas.
+- Información bancaria almacenada cifrada.
+
+---
+
+## Usabilidad
+
+- Interfaz intuitiva y fácil de navegar.
+- Indicadores visuales accesibles.
+- Tema claro y oscuro.
+- Desglose del cálculo del plan de pago.
+- Mensajes de error claros.
+
+---
+
+## Rendimiento
+
+- Tiempo de respuesta máximo de **3 segundos**.
+- Soporte para múltiples usuarios concurrentes.
+- Reportes generados en menos de **5 segundos**.
+
+---
+
+## Escalabilidad
+
+- Creación de nuevos roles sin rediseño.
+- Agregar nuevos estados de flujo.
+- Agregar nuevos tipos de bosque.
+- Modificar parámetros financieros sin recompilar.
+
+---
+
+## Trazabilidad
+
+Toda modificación debe registrar:
+
+- Usuario responsable
+- Fecha y hora
+- Valor anterior
+- Valor nuevo
+- Contexto del cambio
+
+Debe existir auditoría administrativa y técnica diferenciada.
+
+---
+
+## Disponibilidad
+
+- Disponibilidad mínima del sistema del **95% mensual**.
+- Respaldos periódicos de la base de datos.
+
+---
+
+## Compatibilidad
+
+- Compatible con Chrome, Edge y Firefox.
+- Diseño responsive básico.
